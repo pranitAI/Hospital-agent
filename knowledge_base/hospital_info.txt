@@ -1,0 +1,119 @@
+type nul > knowledge_base\hospital_info.txt
+```
+
+Then open it and paste this:
+```
+CITY CARE HOSPITAL
+Complete Patient Information Guide
+
+ABOUT US
+City Care Hospital is a leading multi-specialty hospital in Pune, Maharashtra.
+We provide world-class healthcare services with experienced doctors and modern facilities.
+Address: 123 MG Road, Pune, Maharashtra 411001
+Phone: +91-9876543210
+Email: info@citycarehospital.com
+Website: www.citycarehospital.com
+Emergency: +91-9876543211 (24/7)
+
+WORKING HOURS
+Monday to Saturday: 8:00 AM to 8:00 PM
+Sunday: 9:00 AM to 2:00 PM
+Emergency Services: 24/7
+
+OUR DEPARTMENTS
+1. General Medicine
+2. Cardiology
+3. Orthopedics
+4. Gynecology
+5. Pediatrics
+6. Dermatology
+7. Neurology
+8. Ophthalmology
+9. Dentistry
+10. Radiology
+
+OUR DOCTORS
+1. Dr. Rajesh Sharma - General Medicine
+   Available: Monday, Wednesday, Friday
+   Timing: 10 AM - 2 PM
+   Fee: ₹500
+
+2. Dr. Priya Patel - Cardiology
+   Available: Tuesday, Thursday, Saturday
+   Timing: 11 AM - 3 PM
+   Fee: ₹800
+
+3. Dr. Amit Singh - Orthopedics
+   Available: Monday, Tuesday, Wednesday
+   Timing: 9 AM - 1 PM
+   Fee: ₹700
+
+4. Dr. Sunita Desai - Gynecology
+   Available: Wednesday, Thursday, Friday
+   Timing: 2 PM - 6 PM
+   Fee: ₹600
+
+5. Dr. Rahul Joshi - Pediatrics
+   Available: Monday to Saturday
+   Timing: 9 AM - 12 PM
+   Fee: ₹500
+
+SERVICES AND FEES
+Consultation: ₹300 - ₹800
+Blood Test: ₹200 - ₹500
+X-Ray: ₹300
+ECG: ₹200
+Ultrasound: ₹500 - ₹800
+MRI: ₹3000 - ₹5000
+CT Scan: ₹2000 - ₹4000
+
+APPOINTMENT BOOKING
+To book an appointment:
+1. Tell us your name and phone number
+2. Tell us which doctor or department you need
+3. Tell us your preferred date and time
+4. We will confirm your appointment
+
+INSURANCE
+We accept all major insurance providers including:
+- Star Health Insurance
+- HDFC Ergo
+- Bajaj Allianz
+- United India Insurance
+- Government schemes: Ayushman Bharat, CGHS
+
+FACILITIES
+- 100 bed hospital
+- ICU and ICCU
+- Operation Theatre
+- Pharmacy (open 24/7)
+- Laboratory
+- Radiology
+- Canteen
+- Parking
+- Ambulance service
+
+FREQUENTLY ASKED QUESTIONS
+Q: How do I book an appointment?
+A: You can book via WhatsApp, website chat, or call us at +91-9876543210
+
+Q: What documents should I bring?
+A: Previous medical records, insurance card, and valid ID proof
+
+Q: Do you have emergency services?
+A: Yes! Our emergency department is open 24/7. Call +91-9876543211
+
+Q: Do you accept insurance?
+A: Yes, we accept all major insurance providers
+
+Q: How long does a consultation take?
+A: Usually 15-30 minutes depending on the case
+
+Q: Can I get reports online?
+A: Yes, reports are available on our patient portal within 24 hours
+
+Q: Do you have home visit services?
+A: Yes, home visits available for elderly patients. Call for details
+
+Q: What is your cancellation policy?
+A: Please cancel at least 2 hours before appointment to avoid charges

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Care Hospital — AI Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .hospital-header {
+            text-align: center;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .hospital-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .hospital-header p {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .chat-widget {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .chat-header-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .chat-header-info p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 2px;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .patient-form {
+            background: #f8f9fa;
+            padding: 16px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+        }
+
+        .patient-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .patient-input:focus { border-color: #667eea; }
+
+        .btn-start {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            height: 380px;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8f9fa;
+        }
+
+        .chat-messages::-webkit-scrollbar { width: 4px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-bot {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            opacity: 0.5;
+            margin-top: 4px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 16px;
+            align-self: flex-start;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 16px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+        }
+
+        .chat-input:focus { border-color: #667eea; }
+
+        .send-btn {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover { transform: scale(1.1); }
+
+        .appointment-form {
+            background: white;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+
+        .appointment-form h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .apt-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            color: #333;
+        }
+
+        .apt-input:focus { border-color: #667eea; }
+
+        .btn-book {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .powered-by {
+            text-align: center;
+            padding: 8px;
+            font-size: 11px;
+            color: #aaa;
+            background: white;
+        }
+
+        @media (max-width: 480px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="hospital-header">
+            <h1>🏥 City Care Hospital</h1>
+            <p>AI Assistant — Available 24/7</p>
+        </div>
+
+        <div class="chat-widget">
+            <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-header-info">
+                    <h3>Hospital AI Assistant</h3>
+                    <p><span class="online-dot"></span>Online • Replies instantly</p>
+                </div>
+            </div>
+
+            <!-- Patient Name Form -->
+            <div class="patient-form" id="patient-form">
+                <input type="text" class="patient-input" id="patient-name-input" 
+                    placeholder="Enter your name to start chatting...">
+                <button class="btn-start" onclick="startChat()">Start</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg msg-bot">
+                    👋 Welcome to City Care Hospital! Please enter your name above to get started.
+                    <div class="msg-time">Just now</div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input"
+                    placeholder="Type your message..."
+                    onkeypress="if(event.key==='Enter') sendMessage()"
+                    disabled>
+                <button class="send-btn" onclick="sendMessage()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Appointment Form -->
+            <div class="appointment-form" id="appointment-form">
+                <h4>📅 Book Your Appointment</h4>
+                <div class="form-row">
+                    <input type="text" class="apt-input" id="apt-name" placeholder="Your Name">
+                    <input type="tel" class="apt-input" id="apt-phone" placeholder="Phone Number">
+                </div>
+                <div class="form-row">
+                    <input type="text" class="apt-input" id="apt-doctor" placeholder="Doctor/Department">
+                    <input type="date" class="apt-input" id="apt-date">
+                </div>
+                <div class="form-row">
+                    <input type="time" class="apt-input" id="apt-time">
+                    <input type="email" class="apt-input" id="apt-email" placeholder="Email (optional)">
+                </div>
+                <button class="btn-book" onclick="bookAppointment()">✅ Confirm Appointment</button>
+            </div>
+
+            <div class="powered-by">Powered by AI • City Care Hospital</div>
+        </div>
+    </div>
+
+    <script>
+        let patientName = '';
+        let messageCount = 0;
+        const API_URL = 'http://localhost:8000';
+
+        function startChat() {
+            const nameInput = document.getElementById('patient-name-input');
+            patientName = nameInput.value.trim();
+
+            if (!patientName) {
+                alert('Please enter your name!');
+                return;
+            }
+
+            document.getElementById('patient-form').style.display = 'none';
+            document.getElementById('chat-input').disabled = false;
+            document.getElementById('chat-input').focus();
+
+            addMessage('bot', `Hello ${patientName}! 👋 Welcome to City Care Hospital. How can I help you today? You can ask me about our doctors, services, timings, or book an appointment!`);
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message || !patientName) return;
+
+            addMessage('user', message);
+            input.value = '';
+            messageCount++;
+
+            const typing = addTyping();
+
+            try {
+                const response = await fetch(`${API_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question: message,
+                        name: patientName,
+                        channel: 'website'
+                    })
+                });
+                const data = await response.json();
+                typing.remove();
+                addMessage('bot', data.answer);
+
+                // Show appointment form after 3 messages
+                if (messageCount >= 3) {
+                    document.getElementById('appointment-form').style.display = 'block';
+                    document.getElementById('apt-name').value = patientName;
+                }
+            } catch (error) {
+                typing.remove();
+                addMessage('bot', 'Sorry, having trouble connecting. Please call us at +91-9876543210');
+            }
+        }
+
+        function addMessage(type, text) {
+            const messages = document.getElementById('chat-messages');
+            const msg = document.createElement('div');
+            msg.className = `msg msg-${type}`;
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            msg.innerHTML = `${text}<div class="msg-time">${time}</div>`;
+            messages.appendChild(msg);
+            messages.scrollTop = messages.scrollHeight;
+            return msg;
+        }
+
+        function addTyping() {
+            const messages = document.getElementById('chat-messages');
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            messages.appendChild(typing);
+            messages.scrollTop = messages.scrollHeight;
+            return typing;
+        }
+
+        async function bookAppointment() {
+            const name = document.getElementById('apt-name').value;
+            const phone = document.getElementById('apt-phone').value;
+            const doctor = document.getElementById('apt-doctor').value;
+            const date = document.getElementById('apt-date').value;
+            const time = document.getElementById('apt-time').value;
+            const email = document.getElementById('apt-email').value;
+
+            if (!name || !phone || !doctor || !date || !time) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/book-appointment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        patient_name: name,
+                        patient_phone: phone,
+                        patient_email: email,
+                        doctor_name: doctor,
+                        date: date,
+                        time: time
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById('appointment-form').style.display = 'none';
+                addMessage('bot', `✅ Your appointment has been booked successfully! 
+
+📅 Date: ${date}
+⏰ Time: ${time}
+👨‍⚕️ Doctor: ${doctor}
+
+We will send a confirmation shortly. Please arrive 10 minutes early. See you soon ${name}! 😊`);
+
+            } catch (error) {
+                alert('Error booking appointment. Please call us!');
+            }
+        }
+    </script>
+</body>
+</html>
